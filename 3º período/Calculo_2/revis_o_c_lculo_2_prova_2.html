@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cálculo 2 — Exercícios-chave para revisão (Prova 2)</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      },
+      startup: {
+        pageReady: () => {
+          return MathJax.startup.defaultPageReady();
+        },
+      },
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Custom scrollbar for horizontal tables/nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .math-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- Top Sticky Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm">
+          ∫
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">
+            Cálculo 2 — Revisão Prova 2 (02/12)
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            Guia interativo de estudo • Seções 1 a 5 + Exercícios &amp; Fórmulas
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+          aria-label="Alternar tema claro ou escuro"
+        >
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel" class="hidden sm:inline ml-1">Escuro</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Navigation Bar -->
+    <nav class="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/90 dark:bg-slate-900/70" aria-label="Navegação das seções">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs sm:text-sm">
+        <a href="#sec-1" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 hover:text-indigo-700 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700 transition">
+          1. Força e Trabalho (§6.4)
+        </a>
+        <a href="#sec-2" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 hover:text-indigo-700 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700 transition">
+          2. Valor Médio (§6.5)
+        </a>
+        <a href="#sec-3" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 hover:text-indigo-700 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700 transition">
+          3. Por Partes (§7.1)
+        </a>
+        <a href="#sec-4" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 hover:text-indigo-700 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700 transition">
+          4. Integrais Trig. (§7.2)
+        </a>
+        <a href="#sec-5" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+          5. Subst. Trigonométrica (§7.3) ★
+        </a>
+        <a href="#sec-exercicios" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 hover:text-indigo-700 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700 transition">
+          Exercícios &amp; Fórmulas
+        </a>
+        <a href="#sec-prova" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 hover:text-indigo-700 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700 transition">
+          Mapa da Prova
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- Hero / Overview Banner -->
+    <section class="rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2 max-w-3xl">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-indigo-100">
+            Material de Revisão • Prova 2 (02/12)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Cálculo 2 — Exercícios-chave para revisão
+          </h2>
+          <p class="text-sm sm:text-base text-indigo-100/95 leading-relaxed">
+            Conteúdo completo do seu material de revisão (seções 1 a 4, exercícios marcados/extras, lista de fórmulas e roteiro da prova) agora integrado com a <strong>Seção 5: Substituição Trigonométrica (§7.3)</strong> explicada do zero, passo a passo.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2 shrink-0 text-xs">
+          <div class="rounded-xl bg-white/10 px-4 py-2.5 backdrop-blur-sm">
+            <span class="block text-indigo-200">Seções cobertas</span>
+            <span class="text-base font-bold">1 a 5 (§6.4 – §7.3)</span>
+          </div>
+          <div class="rounded-xl bg-white/10 px-4 py-2.5 backdrop-blur-sm">
+            <span class="block text-indigo-200">Extras de treino</span>
+            <span class="text-base font-bold">13 questões + gabarito</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 1: FORÇA E TRABALHO (§6.4)                                      -->
+    <!-- ===================================================================== -->
+    <section id="sec-1" class="scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Seção 1 • §6.4</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">Força e Trabalho</h2>
+      </div>
+
+      <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">A ideia central</h3>
+        <p>
+          Quando uma força constante $F$ move um objeto por uma distância $d$, o trabalho é simples:
+        </p>
+        <div class="math-scroll py-2 px-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+          $$W = F \cdot d$$
+        </div>
+        <p>
+          <strong>Unidades no SI:</strong> força em newtons ($\text{N}$), distância em metros ($\text{m}$) e trabalho em joules ($\text{J} = \text{N}\cdot\text{m}$).
+        </p>
+        <p>
+          O problema é que, nos exercícios, a força quase nunca é constante (mola, corda pesada, água sendo bombeada). Aí entra a integral: divide-se o movimento em pedaços minúsculos, em cada um a força é praticamente constante, e soma-se tudo. Se a força varia com a posição, $f(x)$, de $x = a$ até $x = b$:
+        </p>
+        <div class="math-scroll py-2 px-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+          $$W = \int_a^b f(x)\,dx$$
+        </div>
+      </div>
+
+      <!-- Casos 1, 2 e 3 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Caso 1 -->
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3 text-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">Caso 1: mola (Lei de Hooke)</h3>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            A força para manter uma mola esticada (ou comprimida) $x$ unidades além do comprimento natural é $f(x) = k \cdot x$, onde $k$ é a constante da mola. <strong>Atenção:</strong> $x$ é medido a partir do comprimento natural, não do comprimento total.
+          </p>
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3.5 border border-slate-200/80 dark:border-slate-700 space-y-2">
+            <p class="font-semibold text-indigo-700 dark:text-indigo-300">Exemplo:</p>
+            <p class="text-slate-700 dark:text-slate-300">
+              Uma força de $40\text{ N}$ mantém a mola esticada $0{,}05\text{ m}$. Trabalho para esticá-la de $0$ a $0{,}02\text{ m}$:
+            </p>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+              <li>Acha $k$: $40 = k \cdot 0{,}05$, então $k = 800\text{ N/m}$.</li>
+              <li>Monta e resolve a integral:</li>
+            </ul>
+            <div class="math-scroll text-xs sm:text-sm">
+              $$W = \int_0^{0{,}02} 800x\,dx = \Big[400x^2\Big]_0^{0{,}02} = 0{,}16\ \text{J}$$
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Esticar mais longe custa mais trabalho, porque a força cresce.</p>
+          </div>
+        </div>
+
+        <!-- Caso 2 -->
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3 text-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">Caso 2: corda ou cabo pesado</h3>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            Cada pedacinho da corda sobe uma distância diferente, então o trabalho de cada pedaço é $(\text{peso do pedaço}) \cdot (\text{distância que ele sobe})$.
+          </p>
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3.5 border border-slate-200/80 dark:border-slate-700 space-y-2">
+            <p class="font-semibold text-indigo-700 dark:text-indigo-300">Exemplo:</p>
+            <p class="text-slate-700 dark:text-slate-300">
+              Corda de $20\text{ m}$ com $2\text{ kg}$ por metro, pendurada na vertical, puxada inteira até o topo.
+            </p>
+            <p class="text-slate-700 dark:text-slate-300">
+              Peso por metro: $2 \cdot 9{,}8 = 19{,}6\text{ N/m}$.
+            </p>
+            <p class="text-slate-700 dark:text-slate-300">
+              $x$ é a distância do pedacinho ao topo: ele pesa $19{,}6\,dx$ e sobe $x$.
+            </p>
+            <div class="math-scroll text-xs sm:text-sm">
+              $$W = \int_0^{20} 19{,}6\,x\,dx = \Big[9{,}8x^2\Big]_0^{20} = 3920\ \text{J}$$
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 3 -->
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3 text-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">Caso 3: bombear líquido de um tanque</h3>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            Cada fatia horizontal de líquido sobe uma distância diferente. O truque é pensar em uma fatia só e depois integrar. Peso por volume da água: $1000\text{ kg/m}^3 \cdot 9{,}8\text{ m/s}^2 = 9800\text{ N/m}^3$.
+          </p>
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3.5 border border-slate-200/80 dark:border-slate-700 space-y-2">
+            <p class="font-semibold text-indigo-700 dark:text-indigo-300">Exemplo:</p>
+            <p class="text-slate-700 dark:text-slate-300">
+              Tanque cilíndrico de raio $2\text{ m}$ e altura $5\text{ m}$, cheio de água, bombeada até o topo.
+            </p>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+              <li>$y$ medido do fundo ($0$) até o topo ($5$).</li>
+              <li>A fatia na altura $y$ tem volume $4\pi\,dy$ e peso $9800 \cdot 4\pi\,dy$.</li>
+              <li>Ela precisa subir $(5 - y)$.</li>
+            </ul>
+            <div class="math-scroll text-xs sm:text-sm">
+              $$W = \int_0^5 9800 \cdot 4\pi (5 - y)\,dy = 39200\pi \left[5y - \frac{y^2}{2}\right]_0^5 = 490000\pi \approx 1{,}54 \times 10^6\ \text{J}$$
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Receita e Erros Comuns -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+        <div class="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 p-5 space-y-2 text-sm">
+          <h4 class="font-bold text-indigo-950 dark:text-indigo-200">Receita para qualquer exercício</h4>
+          <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>Desenhe a situação e escolha o eixo ($x$ ou $y$) e onde ele começa.</li>
+            <li>Identifique o que varia: a força em função da posição (mola) ou a distância de cada fatia (corda, líquido).</li>
+            <li>Escreva o trabalho de um pedacinho: força do pedaço $\cdot$ distância que ele percorre.</li>
+            <li>Defina os limites de integração conforme o eixo escolhido.</li>
+            <li>Integre e confira a unidade ($\text{J}$).</li>
+          </ol>
+        </div>
+
+        <div class="rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-800/50 p-5 space-y-2 text-sm">
+          <h4 class="font-bold text-amber-950 dark:text-amber-200">Erros comuns</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>Esquecer de converter unidades ($\text{cm}$ para $\text{m}$).</li>
+            <li>Usar massa onde deveria ser peso ($\text{peso} = \text{massa} \cdot 9{,}8$).</li>
+            <li>Medir $x$ a partir da ponta da mola em vez do comprimento natural.</li>
+            <li>Errar a distância da fatia: use "até onde ela vai" menos "onde ela está".</li>
+            <li>Limites que não batem com o eixo escolhido.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 2: VALOR MÉDIO DE UMA FUNÇÃO (§6.5)                              -->
+    <!-- ===================================================================== -->
+    <section id="sec-2" class="scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Seção 2 • §6.5</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">Valor médio de uma função</h2>
+      </div>
+
+      <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">A ideia</h3>
+        <p>
+          A média de $6$, $8$ e $10$ é a soma dividida pela quantidade:
+        </p>
+        <div class="math-scroll py-2 px-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+          $$\frac{6 + 8 + 10}{3} = 8$$
+        </div>
+        <p>
+          Uma função tem infinitos valores, então não dá pra somar e dividir por infinito. Quem "soma" valores contínuos é a integral (a área sob o gráfico). Faz-se o mesmo que na média comum: a "soma" (a integral) dividida pelo "tamanho" (a largura do intervalo, $b - a$):
+        </p>
+        <div class="math-scroll py-2 px-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+          $$f_{\text{méd}} = \frac{1}{b-a}\int_a^b f(x)\,dx$$
+        </div>
+        <p>
+          <strong>No desenho:</strong> área dividida pela base dá uma altura. O valor médio é a altura de um retângulo que tem a mesma área que a região sob a curva.
+        </p>
+      </div>
+
+      <!-- Exemplos e Teorema -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3 text-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">Exemplos</h3>
+          <p class="text-slate-700 dark:text-slate-300">
+            $f(x) = 2x$ em $[0, 4]$: a região é um triângulo de base $4$ e altura $8$, com área $16$.
+          </p>
+          <div class="math-scroll">
+            $$\int_0^4 2x\,dx = \Big[x^2\Big]_0^4 = 16 \qquad f_{\text{méd}} = \frac{16}{4} = 4$$
+          </div>
+          <p class="text-slate-700 dark:text-slate-300 pt-2">
+            $f(x) = x^2$ em $[0, 3]$:
+          </p>
+          <div class="math-scroll">
+            $$f_{\text{méd}} = \frac{1}{3-0}\int_0^3 x^2\,dx = \frac{1}{3}\Big[\frac{x^3}{3}\Big]_0^3 = \frac{1}{3}\cdot 9 = 3$$
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3 text-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">Teorema do Valor Médio para Integrais</h3>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            Se $f$ é contínua em $[a, b]$, existe um ponto $c$ nesse intervalo com $f(c)$ igual ao valor médio. Para achar $c$, iguale $f(c)$ ao valor médio, resolva e confira se $c$ está dentro do intervalo.
+          </p>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong>No exemplo de $x^2$:</strong> $c^2 = 3$, então $c = \sqrt{3} \approx 1{,}73$. O valor $-\sqrt{3}$ é descartado porque não está em $[0, 3]$.
+          </p>
+        </div>
+      </div>
+
+      <!-- Receita e Erros Comuns -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 p-5 space-y-2 text-sm">
+          <h4 class="font-bold text-indigo-950 dark:text-indigo-200">Receita para os exercícios</h4>
+          <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>Identifique $f(x)$, $a$ e $b$.</li>
+            <li>Calcule a integral definida de $f$ de $a$ até $b$.</li>
+            <li>Divida o resultado por $(b - a)$.</li>
+            <li>Se pedir o ponto $c$, resolva $f(c) = \text{valor médio}$ e confira se $c$ está dentro do intervalo.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-800/50 p-5 space-y-2 text-sm">
+          <h4 class="font-bold text-amber-950 dark:text-amber-200">Erros comuns</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>Esquecer de dividir por $(b - a)$.</li>
+            <li>Dividir por $b$ em vez de $(b - a)$.</li>
+            <li>Trocar a ordem dos limites e errar o sinal.</li>
+            <li>Em $c$, aceitar uma raiz que está fora do intervalo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 3: INTEGRAÇÃO POR PARTES (§7.1)                                 -->
+    <!-- ===================================================================== -->
+    <section id="sec-3" class="scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Seção 3 • §7.1</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">Integração por partes</h2>
+      </div>
+
+      <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">A ideia</h3>
+        <p>
+          A integração por partes é a regra do produto da derivada de cabeça pra baixo. Se $u$ e $v$ são funções de $x$, a derivada de $uv$ é $u'v + uv'$. Integrando os dois lados e arrumando, sai a fórmula:
+        </p>
+        <div class="math-scroll py-2 px-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+          $$\int u\,dv = u\,v - \int v\,du$$
+        </div>
+        <p>
+          <strong>Pra que serve:</strong> quando a integral é um produto de duas funções de tipos diferentes ($x \cdot e^x$, $x \cos x$, $x^2 \operatorname{sen} x$) ou um logaritmo sozinho ($\ln x$). A ideia é trocar uma integral difícil por outra mais fácil.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-2.5 text-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">Como escolher $u$ e $dv$</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>$u =$ a parte que fica mais simples quando derivada ($x$, $x^2$, $\ln x$).</li>
+            <li>$dv =$ a parte que você sabe integrar ($e^x\,dx$, $\cos x\,dx$, $\operatorname{sen} x\,dx$).</li>
+            <li><strong>Regra prática:</strong> se a outra função é $e^x$, $\cos x$ ou $\operatorname{sen} x$, escolha $u = x^n$ e $dv =$ essa função. Se for $\ln x$, escolha $u = \ln x$ e $dv = x^n\,dx$.</li>
+            <li><strong>Macete da ordem de preferência para $u$ (LIATE):</strong> <strong>L</strong>ogarítmica, <strong>I</strong>nversa trigonométrica, <strong>A</strong>lgébrica ($x^n$), <strong>T</strong>rigonométrica, <strong>E</strong>xponencial. Escolhe como $u$ quem vier primeiro na lista.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-2.5 text-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">Receita</h3>
+          <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>Escolha $u$ e $dv$.</li>
+            <li>Derive $u$ para achar $du$ e integre $dv$ para achar $v$.</li>
+            <li>Monte $u \cdot v - \int v\,du$.</li>
+            <li>Resolva a integral nova, que tem de ser mais simples. Se ainda sobrar um produto, repita o método.</li>
+            <li>Confira derivando o resultado (tem de voltar na função original).</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3 text-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">Exemplos</h3>
+          <p class="text-slate-700 dark:text-slate-300">
+            <strong>Integral de $x \cdot e^x$:</strong> $u = x$, $dv = e^x\,dx$, então $du = dx$ e $v = e^x$:
+          </p>
+          <div class="math-scroll">
+            $$\int x e^x\,dx = x e^x - \int e^x\,dx = x e^x - e^x + C$$
+          </div>
+          <p class="text-slate-700 dark:text-slate-300 pt-2">
+            <strong>Integral de $\ln x$</strong> (o truque é usar $dv = dx$): $u = \ln x$, $dv = dx$, então $du = \frac{1}{x}\,dx$ e $v = x$:
+          </p>
+          <div class="math-scroll">
+            $$\int \ln x\,dx = x\ln x - \int x \cdot \frac{1}{x}\,dx = x\ln x - x + C$$
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3 text-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">Casos especiais</h3>
+          <ul class="list-disc pl-5 space-y-2 text-slate-700 dark:text-slate-300">
+            <li>
+              <strong>Integral que volta:</strong> em integrais como $\cos^2 x$ ou $e^x \cos x$, após aplicar o método (uma ou duas vezes) a integral original reaparece no lado direito. Chame-a de $I$ e resolva como equação: $I = \dots - I$, logo $2I = \dots$, e divide por $2$.
+            </li>
+            <li>
+              <strong>Integral definida:</strong> aplique os limites no termo $uv$ e na integral nova:
+              <div class="math-scroll mt-1.5">
+                $$\int_a^b u\,dv = \Big[u\,v\Big]_a^b - \int_a^b v\,du$$
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-800/50 p-5 space-y-2 text-sm">
+        <h4 class="font-bold text-amber-950 dark:text-amber-200">Erros comuns</h4>
+        <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+          <li>Escolher $u$ e $dv$ ao contrário e deixar a integral mais complicada (se piorou, troque).</li>
+          <li>Errar o sinal: a fórmula tem um menos na frente de $\int v\,du$.</li>
+          <li>Integrais básicas trocadas: integral de $\cos x$ é $\operatorname{sen} x$, e a de $\operatorname{sen} x$ é $-\cos x$.</li>
+          <li>Esquecer o $+ C$ na integral indefinida.</li>
+          <li>Na definida, esquecer de aplicar os limites no $u \cdot v$.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 4: INTEGRAIS TRIGONOMÉTRICAS (§7.2)                             -->
+    <!-- ===================================================================== -->
+    <section id="sec-4" class="scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Seção 4 • §7.2</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">Integrais trigonométricas</h2>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+        Explicação em passos pequenos. A ideia é sempre a mesma, e o que muda é só o que você faz quando a integral ainda não está pronta.
+      </p>
+
+      <!-- Passo 0 -->
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-4 text-sm">
+        <h3 class="font-bold text-slate-900 dark:text-white text-base">Passo 0: o que você precisa ter na cabeça</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Derivadas -->
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3.5 border border-slate-200/80 dark:border-slate-700">
+            <p class="font-semibold text-slate-900 dark:text-white mb-2">1. As derivadas (tabela constante)</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-700">
+                    <th class="py-1.5 pr-2 font-semibold">Coisa</th>
+                    <th class="py-1.5 font-semibold">Derivada dela</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                  <tr><td class="py-1.5 pr-2">$\operatorname{sen} x$</td><td class="py-1.5">$\cos x$</td></tr>
+                  <tr><td class="py-1.5 pr-2">$\cos x$</td><td class="py-1.5">$-\operatorname{sen} x$</td></tr>
+                  <tr><td class="py-1.5 pr-2">$\operatorname{tg} x$</td><td class="py-1.5">$\sec^2 x$</td></tr>
+                  <tr><td class="py-1.5 pr-2">$\sec x$</td><td class="py-1.5">$\sec x \operatorname{tg} x$</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Potência -->
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3.5 border border-slate-200/80 dark:border-slate-700 flex flex-col justify-between">
+            <div>
+              <p class="font-semibold text-slate-900 dark:text-white mb-2">2. Regra da potência</p>
+              <p class="text-slate-700 dark:text-slate-300 mb-2">Sobe o expoente em um e divide pelo número novo:</p>
+            </div>
+            <div class="math-scroll">
+              $$\int u^n\,du = \frac{u^{n+1}}{n+1} + C$$
+            </div>
+          </div>
+
+          <!-- Relação -->
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3.5 border border-slate-200/80 dark:border-slate-700 flex flex-col justify-between">
+            <div>
+              <p class="font-semibold text-slate-900 dark:text-white mb-2">3. Relação fundamental</p>
+              <div class="math-scroll mb-2">
+                $$\operatorname{sen}^2 x + \cos^2 x = 1$$
+              </div>
+            </div>
+            <p class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm">
+              Isso quer dizer que $\operatorname{sen}^2 x = 1 - \cos^2 x$ e que $\cos^2 x = 1 - \operatorname{sen}^2 x$.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pergunta chave e Exemplos 1 & 2 -->
+      <div class="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/70 dark:border-indigo-800/60 p-5 space-y-4 text-sm">
+        <div>
+          <h3 class="font-bold text-indigo-950 dark:text-indigo-200 text-base">A pergunta que você sempre faz</h3>
+          <p class="text-slate-700 dark:text-slate-300 mt-1">
+            <strong>"Tem aqui uma coisa e a derivada dela?"</strong> Se tem, a "coisa" é o $u$, e a derivada dela é o $du$.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-4 border border-slate-200/80 dark:border-slate-700 space-y-2">
+            <p class="font-semibold text-slate-900 dark:text-white">Exemplo 1: integral de $\operatorname{sen}^2 x \cdot \cos x$</p>
+            <p class="text-slate-700 dark:text-slate-300">
+              Tem $\operatorname{sen} x$ (ao quadrado) e $\cos x$ ao lado, que é a derivada de $\operatorname{sen} x$. É uma dupla!
+            </p>
+            <ol class="list-decimal pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+              <li>$u = \operatorname{sen} x$</li>
+              <li>$du = \cos x\,dx$</li>
+              <li>Troque na integral: $\int u^2\,du = \frac{u^3}{3} + C$</li>
+              <li>Volte pro $x$: $\frac{\operatorname{sen}^3 x}{3} + C$.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-4 border border-slate-200/80 dark:border-slate-700 space-y-2">
+            <p class="font-semibold text-slate-900 dark:text-white">Exemplo 2: integral de $\operatorname{sen}^3 x$ (quando falta a derivada)</p>
+            <p class="text-slate-700 dark:text-slate-300">
+              Quebre um $\operatorname{sen} x$ para virar o $du$ e troque o resto por $\cos$:
+            </p>
+            <ol class="list-decimal pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+              <li>Quebre: $\operatorname{sen}^3 x = \operatorname{sen}^2 x \cdot \operatorname{sen} x$.</li>
+              <li>Troque $\operatorname{sen}^2 x$ por $1 - \cos^2 x$, ficando $(1 - \cos^2 x)\operatorname{sen} x$.</li>
+              <li>Faça $u = \cos x \Rightarrow du = -\operatorname{sen} x\,dx \Rightarrow \operatorname{sen} x\,dx = -du$.</li>
+              <li>Integre: $-\int (1 - u^2)\,du = -u + \frac{u^3}{3} + C$.</li>
+              <li>Volte pro $x$: $-\cos x + \frac{\cos^3 x}{3} + C$.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabelas de Expoentes, Ângulo Metade, Tg & Sec, Ângulos Diferentes -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-sm">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-3">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">Como saber o que fazer: olhe os expoentes</h3>
+          <p class="text-slate-700 dark:text-slate-300">Para integral de $\operatorname{sen}^m x \cdot \cos^n x$:</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800">
+                  <th class="p-2.5 font-semibold">Situação</th>
+                  <th class="p-2.5 font-semibold">O que fazer</th>
+                  <th class="p-2.5 font-semibold">$u$</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tr>
+                  <td class="p-2.5">$\cos$ com expoente ímpar</td>
+                  <td class="p-2.5">Guarde um $\cos x$, troque o resto de $\cos$ por $\operatorname{sen}$</td>
+                  <td class="p-2.5">$u = \operatorname{sen} x$</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">$\operatorname{sen}$ com expoente ímpar</td>
+                  <td class="p-2.5">Guarde um $\operatorname{sen} x$, troque o resto de $\operatorname{sen}$ por $\cos$</td>
+                  <td class="p-2.5">$u = \cos x$</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">Os dois com expoente par</td>
+                  <td class="p-2.5">Use as fórmulas do ângulo metade</td>
+                  <td class="p-2.5">Não tem</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pt-2 space-y-2">
+            <h4 class="font-bold text-slate-900 dark:text-white">Quando os dois são pares: o ângulo metade</h4>
+            <div class="math-scroll">
+              $$\operatorname{sen}^2 x = \frac{1 - \cos 2x}{2} \qquad \cos^2 x = \frac{1 + \cos 2x}{2}$$
+            </div>
+            <p class="text-slate-700 dark:text-slate-300">
+              <strong>Exemplo ($\int \cos^2 x\,dx$):</strong> troca por $\frac{1 + \cos 2x}{2}$, separa as integrais e usa $u = 2x$ ($du = 2\,dx$) na segunda:
+            </p>
+            <div class="math-scroll">
+              $$\int \cos^2 x\,dx = \frac{x}{2} + \frac{\operatorname{sen} 2x}{4} + C$$
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 space-y-4">
+          <div>
+            <h3 class="font-bold text-slate-900 dark:text-white text-base mb-2">Tangente e secante (mesma ideia)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800">
+                    <th class="p-2.5 font-semibold">Situação</th>
+                    <th class="p-2.5 font-semibold">O que fazer</th>
+                    <th class="p-2.5 font-semibold">$u$</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                  <tr>
+                    <td class="p-2.5">$\sec$ com expoente par</td>
+                    <td class="p-2.5">Guarde $\sec^2 x$, troque o resto usando $1 + \operatorname{tg}^2 x = \sec^2 x$</td>
+                    <td class="p-2.5">$u = \operatorname{tg} x$</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5">$\operatorname{tg}$ com expoente ímpar</td>
+                    <td class="p-2.5">Guarde $\sec x \operatorname{tg} x$, troque o resto usando $\operatorname{tg}^2 x = \sec^2 x - 1$</td>
+                    <td class="p-2.5">$u = \sec x$</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="font-semibold text-slate-900 dark:text-white">Duas integrais para saber de cor:</p>
+            <div class="math-scroll">
+              $$\int \tan x\,dx = \ln|\sec x| + C \qquad \int \sec x\,dx = \ln|\sec x + \tan x| + C$$
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="font-semibold text-slate-900 dark:text-white">Ângulos diferentes ($\operatorname{sen} 7x \cdot \cos 5x$)</p>
+            <p class="text-slate-700 dark:text-slate-300">Quando os ângulos são diferentes, transforme o produto em soma e integre cada parte:</p>
+            <div class="math-scroll">
+              $$\operatorname{sen} A \cos B = \tfrac{1}{2}\big[\operatorname{sen}(A - B) + \operatorname{sen}(A + B)\big]$$
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Existem fórmulas parecidas para $\operatorname{sen}\operatorname{sen}$ e $\cos\cos$ (estão no PDF da professora).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Receita 3 perguntas e Erros comuns -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 p-5 space-y-2 text-sm">
+          <h4 class="font-bold text-indigo-950 dark:text-indigo-200">Receita em 3 perguntas</h4>
+          <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>Tem uma coisa e a derivada dela? Se sim, é só fazer a substituição.</li>
+            <li>Se não, tem algum expoente ímpar? Guarde um fator pro $du$ e troque o resto.</li>
+            <li>Está tudo par? Use o ângulo metade.</li>
+          </ol>
+          <p class="text-xs text-slate-600 dark:text-slate-400 pt-1">Sempre: confira o resultado derivando.</p>
+        </div>
+
+        <div class="rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-800/50 p-5 space-y-2 text-sm">
+          <h4 class="font-bold text-amber-950 dark:text-amber-200">Erros comuns</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>Esquecer de separar o fator que vira o $du$.</li>
+            <li>Esquecer o sinal de menos quando $u = \cos x$ (porque $du = -\operatorname{sen} x\,dx$).</li>
+            <li>No ângulo metade, esquecer o $2x$ dentro do cosseno (a integral de $\cos 2x$ é $\frac{\operatorname{sen} 2x}{2}$).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 5 (NOVA): SUBSTITUIÇÃO TRIGONOMÉTRICA (§7.3)                   -->
+    <!-- ===================================================================== -->
+    <section id="sec-5" class="scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-500/50 dark:border-indigo-500/40 p-6 sm:p-8 shadow-md space-y-7">
+      <div class="border-b border-indigo-100 dark:border-slate-800 pb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+            Nova Seção • §7.3
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-2">
+            Substituição Trigonométrica (do zero, passo a passo)
+          </h2>
+        </div>
+      </div>
+
+      <!-- 5.1 Ideia Central -->
+      <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          1. A ideia central: por que usar trigonometria em raízes?
+        </h3>
+        <p>
+          Quando aparece uma integral com uma <strong>raiz quadrada</strong> envolvendo $x^2$ e uma constante $a^2$ — como $\sqrt{a^2 - x^2}$, $\sqrt{a^2 + x^2}$ ou $\sqrt{x^2 - a^2}$ — uma substituição simples comum muitas vezes não resolve.
+        </p>
+        <p>
+          A <strong>substituição trigonométrica</strong> consiste em ligar $x$ ao ângulo $\theta$ de um triângulo retângulo (via Teorema de Pitágoras) para transformar uma soma ou subtração de quadrados em <strong>um único quadrado perfeito</strong>. Como a raiz quadrada corta o quadrado, a raiz desaparece!
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-200 dark:border-slate-700 text-center">
+            <p class="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">Identidade 1</p>
+            <div class="math-scroll text-sm sm:text-base font-medium">$1 - \operatorname{sen}^2\theta = \cos^2\theta$</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-200 dark:border-slate-700 text-center">
+            <p class="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">Identidade 2</p>
+            <div class="math-scroll text-sm sm:text-base font-medium">$1 + \operatorname{tg}^2\theta = \sec^2\theta$</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-200 dark:border-slate-700 text-center">
+            <p class="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">Identidade 3</p>
+            <div class="math-scroll text-sm sm:text-base font-medium">$\sec^2\theta - 1 = \operatorname{tg}^2\theta$</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5.2 Tabela dos 3 Casos -->
+      <div class="space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          2. Tabela dos 3 casos (olhe o que está dentro da raiz)
+        </h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Lembre-se: $a > 0$ é a raiz quadrada do número fixo (ex.: se aparece $9 - x^2$, então $a^2 = 9 \Rightarrow a = 3$; se aparece $x^2 - 2$, então $a^2 = 2 \Rightarrow a = \sqrt{2}$).
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-indigo-50 dark:bg-slate-800 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700">
+                <th class="p-3 font-bold">Expressão / Caso</th>
+                <th class="p-3 font-bold">Substituição ($x$)</th>
+                <th class="p-3 font-bold">Diferencial ($dx$)</th>
+                <th class="p-3 font-bold">Simplificação da raiz</th>
+                <th class="p-3 font-bold">Restrição de $\theta$</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+              <tr>
+                <td class="p-3 font-semibold text-slate-900 dark:text-white">
+                  <strong>Caso 1:</strong> $\sqrt{a^2 - x^2}$
+                </td>
+                <td class="p-3">$x = a\operatorname{sen}\theta$</td>
+                <td class="p-3">$dx = a\cos\theta\,d\theta$</td>
+                <td class="p-3">
+                  $\sqrt{a^2 - a^2\operatorname{sen}^2\theta} = \sqrt{a^2\cos^2\theta} = a\cos\theta$
+                </td>
+                <td class="p-3">$-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900 dark:text-white">
+                  <strong>Caso 2:</strong> $\sqrt{a^2 + x^2}$
+                </td>
+                <td class="p-3">$x = a\operatorname{tg}\theta$</td>
+                <td class="p-3">$dx = a\sec^2\theta\,d\theta$</td>
+                <td class="p-3">
+                  $\sqrt{a^2 + a^2\operatorname{tg}^2\theta} = \sqrt{a^2\sec^2\theta} = a\sec\theta$
+                </td>
+                <td class="p-3">$-\frac{\pi}{2} < \theta < \frac{\pi}{2}$</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900 dark:text-white">
+                  <strong>Caso 3:</strong> $\sqrt{x^2 - a^2}$
+                </td>
+                <td class="p-3">$x = a\sec\theta$</td>
+                <td class="p-3">$dx = a\sec\theta\operatorname{tg}\theta\,d\theta$</td>
+                <td class="p-3">
+                  $\sqrt{a^2\sec^2\theta - a^2} = \sqrt{a^2\operatorname{tg}^2\theta} = a\operatorname{tg}\theta$
+                </td>
+                <td class="p-3">$0 \le \theta < \frac{\pi}{2}$ ou $\pi \le \theta < \frac{3\pi}{2}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5.3 Passo a Passo & Triângulo Retângulo -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-5 space-y-3 text-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">
+            3. Roteiro passo a passo de resolução
+          </h3>
+          <ol class="list-decimal pl-5 space-y-2 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <li><strong>Identifique o caso e o valor de $a$:</strong> olhe a raiz e determine qual dos 3 casos se aplica e quanto vale $a$.</li>
+            <li><strong>Escreva $x$, $dx$ e a raiz simplificada:</strong> use a tabela acima. Não esqueça de multiplicar pelo $dx$!</li>
+            <li><strong>Monte e resolva a integral em $\theta$:</strong> substitua tudo na integral original. Você cairá numa integral trigonométrica (Seção 4) ou por partes (Seção 3).</li>
+            <li><strong>Volte para $x$ com o triângulo retângulo:</strong> se a integral for indefinida, converta $\theta$, $\operatorname{sen}\theta$, $\cos\theta$, $\operatorname{tg}\theta$ ou $\sec\theta$ de volta para $x$. (Se for definida, você pode trocar os limites de integração direto para $\theta$ e não precisa voltar ao triângulo!)</li>
+          </ol>
+        </div>
+
+        <div class="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 p-5 space-y-3 text-sm">
+          <h3 class="font-bold text-indigo-950 dark:text-indigo-200 text-base">
+            4. Como voltar para $x$: o triângulo retângulo
+          </h3>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            Desenhe um triângulo retângulo com um ângulo agudo $\theta$ e coloque os lados de acordo com a substituição escolhida, usando o Teorema de Pitágoras para conferir o terceiro lado (que sempre será a própria raiz!):
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li><strong>Caso 1 ($x = a\operatorname{sen}\theta \Rightarrow \operatorname{sen}\theta = \frac{x}{a}$):</strong> cateto oposto a $\theta$ é $x$, hipotenusa é $a$, e o cateto adjacente é $\sqrt{a^2 - x^2}$.</li>
+            <li><strong>Caso 2 ($x = a\operatorname{tg}\theta \Rightarrow \operatorname{tg}\theta = \frac{x}{a}$):</strong> cateto oposto a $\theta$ é $x$, cateto adjacente é $a$, e a hipotenusa é $\sqrt{a^2 + x^2}$.</li>
+            <li><strong>Caso 3 ($x = a\sec\theta \Rightarrow \sec\theta = \frac{x}{a}$):</strong> hipotenusa é $x$, cateto adjacente é $a$, e o cateto oposto a $\theta$ é $\sqrt{x^2 - a^2}$.</li>
+          </ul>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Para isolar o ângulo $\theta$ sozinho, use a função trigonométrica inversa: $\theta = \operatorname{arcsen}\!\left(\frac{x}{a}\right)$, $\theta = \operatorname{arctg}\!\left(\frac{x}{a}\right)$ ou $\theta = \operatorname{arcsec}\!\left(\frac{x}{a}\right)$.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5.4 Exemplo Resolvido Completo -->
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5 sm:p-6 space-y-4 text-sm sm:text-base">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg">
+            5. Exemplo resolvido completo (Caso 1)
+          </h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+            Calcule $\displaystyle \int \sqrt{9 - x^2}\,dx$
+          </span>
+        </div>
+
+        <div class="space-y-3 text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p>
+            <strong>Passo 1 — Identificar o caso e $a$:</strong> temos $\sqrt{9 - x^2}$, que tem a forma $\sqrt{a^2 - x^2}$ com $a^2 = 9 \Rightarrow a = 3$. É o <strong>Caso 1</strong>.
+          </p>
+          <p>
+            <strong>Passo 2 — Definir $x$, $dx$ e a raiz:</strong>
+          </p>
+          <div class="math-scroll py-2 px-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700">
+            $$x = 3\operatorname{sen}\theta \quad \Longrightarrow \quad dx = 3\cos\theta\,d\theta$$
+            $$\sqrt{9 - x^2} = \sqrt{9 - 9\operatorname{sen}^2\theta} = \sqrt{9(1 - \operatorname{sen}^2\theta)} = \sqrt{9\cos^2\theta} = 3\cos\theta$$
+          </div>
+          <p>
+            <strong>Passo 3 — Substituir e integrar em $\theta$:</strong>
+          </p>
+          <div class="math-scroll py-2 px-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700">
+            $$\int \sqrt{9 - x^2}\,dx = \int (3\cos\theta)(3\cos\theta\,d\theta) = 9\int \cos^2\theta\,d\theta$$
+          </div>
+          <p>
+            Usando a fórmula do ângulo metade $\cos^2\theta = \dfrac{1 + \cos 2\theta}{2}$ (e a identidade $\operatorname{sen} 2\theta = 2\operatorname{sen}\theta\cos\theta$):
+          </p>
+          <div class="math-scroll py-2 px-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700">
+            $$9\int \frac{1 + \cos 2\theta}{2}\,d\theta = \frac{9}{2}\left(\theta + \frac{\operatorname{sen} 2\theta}{2}\right) + C = \frac{9}{2}\big(\theta + \operatorname{sen}\theta\cos\theta\big) + C$$
+          </div>
+          <p>
+            <strong>Passo 4 — Voltar para $x$ usando o triângulo retângulo:</strong> como $\operatorname{sen}\theta = \dfrac{x}{3}$, temos cateto oposto $= x$, hipotenusa $= 3$ e cateto adjacente $= \sqrt{9 - x^2}$. Portanto:
+          </p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>$\theta = \operatorname{arcsen}\!\left(\dfrac{x}{3}\right)$</li>
+            <li>$\operatorname{sen}\theta = \dfrac{x}{3}$</li>
+            <li>$\cos\theta = \dfrac{\sqrt{9 - x^2}}{3}$</li>
+          </ul>
+          <p>Substituindo de volta na resposta:</p>
+          <div class="math-scroll py-2.5 px-4 rounded-lg bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 font-medium text-slate-900 dark:text-white">
+            $$\int \sqrt{9 - x^2}\,dx = \frac{9}{2}\operatorname{arcsen}\!\left(\frac{x}{3}\right) + \frac{9}{2}\cdot \frac{x}{3}\cdot \frac{\sqrt{9 - x^2}}{3} + C = \frac{9}{2}\operatorname{arcsen}\!\left(\frac{x}{3}\right) + \frac{x\sqrt{9 - x^2}}{2} + C$$
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- EXERCÍCIOS MARCADOS, FÓRMULAS & EXERCÍCIOS EXTRAS (§7.2)               -->
+    <!-- ===================================================================== -->
+    <section id="sec-exercicios" class="scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+      <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Revisão Prática</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+          Exercícios marcados, fórmulas para gravar e extras
+        </h2>
+      </div>
+
+      <!-- Exercícios marcados pelo Júlio -->
+      <div class="space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          Exercícios que o Júlio considerou importantes e medianos para a prova, interessantes para gravar
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-1.5">
+            <p class="font-bold text-slate-900 dark:text-white">§6.4 — Força e Trabalho</p>
+            <p class="text-slate-700 dark:text-slate-300">
+              Nenhum marcado. Revisão por conta do Claude: refazer um de cada tipo (mola, corda e tanque) entre os sugeridos $1$, $3$, $5$ e $7$.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-1.5">
+            <p class="font-bold text-slate-900 dark:text-white">§6.5 — Valor médio</p>
+            <ul class="list-disc pl-5 text-slate-700 dark:text-slate-300">
+              <li><strong>13:</strong> muito importante.</li>
+              <li><strong>15:</strong> mediano.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-1.5">
+            <p class="font-bold text-slate-900 dark:text-white">§7.1 — Integração por partes</p>
+            <ul class="list-disc pl-5 text-slate-700 dark:text-slate-300">
+              <li><strong>21:</strong> muito importante.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-1.5">
+            <p class="font-bold text-slate-900 dark:text-white">§7.2 — Integrais trigonométricas</p>
+            <p class="text-slate-700 dark:text-slate-300">
+              Nenhum exercício específico: o Júlio fez todos os sugeridos ($1$, $5$, $7$, $13$ e $27$) sem dificuldade. Muito importante: fazer mais exercícios na revisão, é questão de treino. As folhas de cola antigas estavam erradas, então a lista certa de fórmulas está logo abaixo.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fórmulas para gravar -->
+      <div class="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/70 dark:border-indigo-800/60 p-5 space-y-3 text-sm">
+        <h3 class="text-base sm:text-lg font-bold text-indigo-950 dark:text-indigo-200">
+          Fórmulas para gravar
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-800 dark:text-slate-200">
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3 border border-slate-200/80 dark:border-slate-700 math-scroll">
+            $$\operatorname{sen}^2 x + \cos^2 x = 1$$
+          </div>
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3 border border-slate-200/80 dark:border-slate-700 math-scroll">
+            $$1 + \operatorname{tg}^2 x = \sec^2 x$$
+          </div>
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3 border border-slate-200/80 dark:border-slate-700 math-scroll">
+            $$\operatorname{sen}^2 x = \frac{1 - \cos 2x}{2} \quad \text{e} \quad \cos^2 x = \frac{1 + \cos 2x}{2}$$
+          </div>
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3 border border-slate-200/80 dark:border-slate-700 math-scroll">
+            $$\operatorname{sen} A \cos B = \tfrac{1}{2}\big[\operatorname{sen}(A - B) + \operatorname{sen}(A + B)\big]$$
+          </div>
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3 border border-slate-200/80 dark:border-slate-700 math-scroll">
+            $$\int \operatorname{tg} x\,dx = \ln|\sec x| + C$$
+          </div>
+          <div class="rounded-lg bg-white dark:bg-slate-900 p-3 border border-slate-200/80 dark:border-slate-700 math-scroll">
+            $$\int \sec x\,dx = \ln|\sec x + \operatorname{tg} x| + C$$
+          </div>
+        </div>
+        <div class="rounded-lg bg-white dark:bg-slate-900 p-3.5 border border-slate-200/80 dark:border-slate-700">
+          <p class="font-semibold text-slate-900 dark:text-white mb-1">Derivadas:</p>
+          <div class="math-scroll">
+            $$(\operatorname{sen} x)' = \cos x, \quad (\cos x)' = -\operatorname{sen} x, \quad (\operatorname{tg} x)' = \sec^2 x, \quad (\sec x)' = \sec x \cdot \operatorname{tg} x$$
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercícios extras para o dia da revisão + Gabarito interativo -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            Exercícios extras para o dia da revisão
+          </h3>
+          <button
+            id="toggleGabaritoBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer"
+          >
+            Mostrar gabarito (só depois de tentar)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+          <!-- Aquecimento -->
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-2">
+            <h4 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wider">Aquecimento</h4>
+            <ol class="list-decimal pl-5 space-y-2 text-slate-700 dark:text-slate-300">
+              <li>$\int \operatorname{sen}^4 x \cdot \cos x\,dx$</li>
+              <li>$\int \cos^3 x \cdot \operatorname{sen} x\,dx$</li>
+              <li>$\int \cos^3 x\,dx$</li>
+              <li>$\int \operatorname{sen}^2 x\,dx$</li>
+            </ol>
+          </div>
+
+          <!-- Médio -->
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-2">
+            <h4 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wider">Médio</h4>
+            <ol start="5" class="list-decimal pl-5 space-y-2 text-slate-700 dark:text-slate-300">
+              <li>$\int \operatorname{sen}^2 x \cdot \cos^2 x\,dx$</li>
+              <li>$\int \cos^4 x\,dx$</li>
+              <li>$\int \operatorname{sen}^5 x \cdot \cos^2 x\,dx$</li>
+              <li>$\int \operatorname{tg} x \cdot \sec^2 x\,dx$</li>
+              <li>$\int \operatorname{tg}^3 x \cdot \sec^2 x\,dx$</li>
+            </ol>
+          </div>
+
+          <!-- Desafio -->
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-2">
+            <h4 class="font-bold text-amber-700 dark:text-amber-400 uppercase text-xs tracking-wider">Desafio</h4>
+            <ol start="10" class="list-decimal pl-5 space-y-2 text-slate-700 dark:text-slate-300">
+              <li>$\int \operatorname{sen} 3x \cdot \cos x\,dx$</li>
+              <li>$\int \operatorname{tg}^3 x\,dx$</li>
+              <li>$\int \sec^3 x\,dx$ (usa partes e a integral que volta)</li>
+              <li>$\int_0^{\pi/2} \operatorname{sen}^3 x\,dx$</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Gabarito Ocultável -->
+        <div id="gabaritoPanel" class="hidden rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/70 dark:bg-emerald-950/25 p-5 space-y-3 text-sm">
+          <h4 class="font-bold text-emerald-950 dark:text-emerald-200 text-base">
+            Gabarito (só depois de tentar)
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-slate-800 dark:text-slate-200">
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>1.</strong> $\dfrac{\operatorname{sen}^5 x}{5} + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>2.</strong> $-\dfrac{\cos^4 x}{4} + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>3.</strong> $\operatorname{sen} x - \dfrac{\operatorname{sen}^3 x}{3} + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>4.</strong> $\dfrac{x}{2} - \dfrac{\operatorname{sen} 2x}{4} + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>5.</strong> $\dfrac{x}{8} - \dfrac{\operatorname{sen} 4x}{32} + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>6.</strong> $\dfrac{3x}{8} + \dfrac{\operatorname{sen} 2x}{4} + \dfrac{\operatorname{sen} 4x}{32} + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>7.</strong> $-\dfrac{\cos^3 x}{3} + \dfrac{2\cos^5 x}{5} - \dfrac{\cos^7 x}{7} + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>8.</strong> $\dfrac{\operatorname{tg}^2 x}{2} + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>9.</strong> $\dfrac{\operatorname{tg}^4 x}{4} + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>10.</strong> $-\dfrac{\cos 2x}{4} - \dfrac{\cos 4x}{8} + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>11.</strong> $\dfrac{\operatorname{tg}^2 x}{2} - \ln|\sec x| + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>12.</strong> $\dfrac{1}{2}\sec x \operatorname{tg} x + \dfrac{1}{2}\ln|\sec x + \operatorname{tg} x| + C$
+            </div>
+            <div class="rounded-lg bg-white dark:bg-slate-900 p-2.5 border border-emerald-200/60 dark:border-slate-700">
+              <strong>13.</strong> $\dfrac{2}{3}$
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MATÉRIAS DA PROVA 2                                                   -->
+    <!-- ===================================================================== -->
+    <section id="sec-prova" class="scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Panorama Geral</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+          Matérias da Prova 2: o que já foi e o que falta
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-800/50">
+          <span class="font-bold text-emerald-700 dark:text-emerald-400">✓</span>
+          <span class="font-medium text-slate-800 dark:text-slate-200">§6.4 — Força e Trabalho</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-800/50">
+          <span class="font-bold text-emerald-700 dark:text-emerald-400">✓</span>
+          <span class="font-medium text-slate-800 dark:text-slate-200">§6.5 — Valor médio de uma função</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-800/50">
+          <span class="font-bold text-emerald-700 dark:text-emerald-400">✓</span>
+          <span class="font-medium text-slate-800 dark:text-slate-200">§7.1 — Integração por partes</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-800/50">
+          <span class="font-bold text-emerald-700 dark:text-emerald-400">✓</span>
+          <span class="font-medium text-slate-800 dark:text-slate-200">§7.2 — Integrais trigonométricas</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/40 border border-indigo-300 dark:border-indigo-700">
+          <span class="font-bold text-indigo-700 dark:text-indigo-300">★</span>
+          <span class="font-semibold text-slate-900 dark:text-white">§7.3 — Substituição trigonométrica (adicionado aqui!)</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+          <span class="font-bold text-slate-400">•</span>
+          <span class="text-slate-700 dark:text-slate-300">§7.4 e §7.5 — Frações parciais</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+          <span class="font-bold text-slate-400">•</span>
+          <span class="text-slate-700 dark:text-slate-300">§8.1 — Comprimento de arco</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+          <span class="font-bold text-slate-400">•</span>
+          <span class="text-slate-700 dark:text-slate-300">§8.3 — Momento e centro de massa</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+          <span class="font-bold text-slate-400">•</span>
+          <span class="text-slate-700 dark:text-slate-300">§7.8 — Integrais impróprias</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <p>Cálculo 2 — Exercícios-chave para revisão (Prova 2 • 02/12)</p>
+      <a href="#sec-5" class="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">
+        Ir para Substituição Trigonométrica (§7.3) ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive UI Logic -->
+  <script>
+    (function () {
+      // Dark / Light theme toggle with safe fallback
+      const themeBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const rootEl = document.documentElement;
+
+      function applyTheme(isDark) {
+        try {
+          if (isDark) {
+            rootEl.classList.add('dark');
+            themeIcon.textContent = '☀️';
+            themeLabel.textContent = 'Claro';
+          } else {
+            rootEl.classList.remove('dark');
+            themeIcon.textContent = '🌙';
+            themeLabel.textContent = 'Escuro';
+          }
+        } catch (err) {
+          console.error('Erro ao aplicar tema:', err);
+        }
+      }
+
+      // Initialize based on system preference
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(prefersDark);
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          const nextDark = !rootEl.classList.contains('dark');
+          applyTheme(nextDark);
+        });
+      }
+
+      // Toggle answer key ("Gabarito") visibility & trigger MathJax typeset
+      const toggleGabaritoBtn = document.getElementById('toggleGabaritoBtn');
+      const gabaritoPanel = document.getElementById('gabaritoPanel');
+
+      if (toggleGabaritoBtn && gabaritoPanel) {
+        toggleGabaritoBtn.addEventListener('click', function () {
+          try {
+            const isHidden = gabaritoPanel.classList.contains('hidden');
+            if (isHidden) {
+              gabaritoPanel.classList.remove('hidden');
+              toggleGabaritoBtn.textContent = 'Esconder gabarito';
+              if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                window.MathJax.typesetPromise([gabaritoPanel]).catch(function (e) {
+                  console.error('MathJax typeset error:', e);
+                });
+              }
+            } else {
+              gabaritoPanel.classList.add('hidden');
+              toggleGabaritoBtn.textContent = 'Mostrar gabarito (só depois de tentar)';
+            }
+          } catch (err) {
+            console.error('Erro ao alternar gabarito:', err);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
