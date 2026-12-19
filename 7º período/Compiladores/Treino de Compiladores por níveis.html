@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treino de Compiladores por níveis</title>
+<meta name="claude:search" content="Treino de Compiladores em português com correção automática. A cada três acertos sobe de nível; um erro volta ao começo do bloco. Temas: registradores, máquina de pilha e coletor de lixo.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6ee;--card:#fff;--ink:#182418;--line:#cbd6c2;--ok:#d6f2d9;--no:#ffdcd5;--code:#e9efe1;--banana:#ffd83d}
+*,*:before,*:after{box-sizing:inherit}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101712;--card:#182219;--ink:#e8efe4;--line:#33443a;--ok:#1d4429;--no:#57271f;--code:#0c120e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101712;--card:#182219;--ink:#e8efe4;--line:#33443a;--ok:#1d4429;--no:#57271f;--code:#0c120e}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--banana);color:#182418}
+#opts button{display:block;width:100%;text-align:left;margin:8px 0}
+#opts button.ok{background:var(--ok)}#opts button.no{background:var(--no)}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+#dots{display:flex;gap:4px;margin:12px 0}#dots i{flex:1;height:10px;border-radius:5px;background:var(--line)}#dots i.on{background:#2e9e62}#dots i:nth-child(3n){margin-right:8px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+<h1>🐒 Treino por níveis</h1>
+<div id="tabs"></div>
+<div id="dots"></div>
+<b id="lvl"></b>
+<p id="q"></p><pre id="code"></pre><div id="opts"></div>
+<p id="fb" role="status"></p>
+<button id="next">Próxima</button> <button id="reset">Reiniciar este nível</button>
+</main>
+<script>
+const R=n=>Math.random()*n|0,mix=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const set=s=>'{'+[...s].sort().join(', ')+'}';
+// q = enunciado, c = código, a = certa, w = erradas, y = porquê
+const mk=(q,c,a,w,y)=>({q,c,a:String(a),w:[...new Set(w.map(String))].filter(x=>x!==String(a)).slice(0,3),y});
+const num=(q,c,a,y)=>mk(q,c,a,mix([a+1,a+2,a>0?a-1:a+3,a+4]),y);
+
+function live(lines,end){let s=new Set(end);for(const [d,u,v] of [...lines].reverse()){s.delete(d);s.add(u);s.add(v)}return s}
+function liveQ(n){const V=mix(['a','b','c','d','e','x','y','z']).slice(0,6);let L,end;
+ if(n===1){const [d,u,v,k]=V;L=[[d,u,v]];end=R(2)?[d,k]:[d]}
+ else{const [a,b,c,d,e,f]=V;L=[[c,a,b],[d,c,R(2)?a:b],[e,d,R(2)?c:f]];end=[e]}
+ const s=live(L,end);
+ return mk('Quais variáveis estão vivas ANTES da primeira linha?',L.map(l=>l[0]+' := '+l[1]+' + '+l[2]).join('\n')+'\n# vivas no fim: '+set(end),set(s),[set([...s,L[0][0]]),set(end),set([L[0][1]]),set(V.slice(0,4))],'Leia de baixo para cima: tire quem recebe, ponha quem é lido.')}
+
+const has=(E,x,y)=>E.includes(x+y)||E.includes(y+x);
+function colors(N,E){for(let k=1;;k++){const c={},go=i=>i===N.length||[...Array(k).keys()].some(col=>{if(N.some((m,j)=>j<i&&has(E,m,N[i])&&c[m]===col))return false;c[N[i]]=col;return go(i+1)});if(go(0))return k}}
+function graphQ(){const N=['a','b','c','d','e'],E=[];N.forEach((x,i)=>N.slice(i+1).forEach(y=>{if(R(100)<55)E.push(x+y)}));
+ const arestas=E.map(e=>e[0]+'—'+e[1]).join(',  ')||'nenhuma';
+ return num('Qual o número MÍNIMO de registradores para este grafo (variáveis a, b, c, d, e)?','Arestas: '+arestas,colors(N,E),'Quem está ligado não pode ter a mesma cor. Procure triângulos e grupos todos ligados entre si.')}
+const PE=['af','ab','ac','bf','bc','ef','df','ce','cd'];
+function valid(o){const left=new Set('abcdef');for(const x of o){if([...left].filter(y=>y!==x&&has(PE,x,y)).length>=3)return false;left.delete(x)}return true}
+function examOrder(){const good=[],bad=[];while(!good.length||bad.length<3){const o=mix([...'abcdef']);(valid(o)?good:bad).push(o.join(', '))}
+ return mk('PROVA, questão 3. Com k = 3, qual sequência de eliminação é válida?','Arestas: a—f, a—b, a—c, f—b, b—c, f—e, f—d, e—c, c—d',good[0],bad,'Só pode tirar nó com menos de 3 vizinhos naquele momento. No começo, apenas d ou e.')}
+const examRegs=()=>num('PROVA, questão 2(b). Qual o mínimo de registradores?','1  a := b + d\n2  b := a + d\n3  d := a - b\n4  c := d + d\n5  if c > 100:\n6      c := c + d\n7      goto 10\n8  else:\n9      d := 1\n10 e := d - c\n11 f := e - c\n# entradas: b, d    vivo na saída: f',3,'a, b e d formam um triângulo, e 3 cores bastam. Arestas: a-b, a-d, b-d, c-d, c-e.');
+
+function topQ(){const v=mix([3,5,7,9,11,13]).slice(0,3),k=R(3);
+ return num('Depois destes empilhamentos, que número está em '+(4*(3-k))+'($sp)?',v.map(x=>'li $a0 '+x+'\nsw $a0 0($sp)\naddiu $sp $sp -4').join('\n'),v[k],'O último empilhado fica em 4($sp), o anterior em 8($sp), o outro em 12($sp).')}
+function offQ(){const n=mix(['x','y','s','i','t']).slice(0,4),k=R(4);
+ return num('Empilhamos nesta ordem. Qual o offset em relação a $sp para ler '+n[k]+'?',n.map(x=>'push '+x).join('\n'),4*(4-k),'Conte do topo para baixo, de 4 em 4, começando em 4.')}
+function tree(d){if(!d)return{s:String(1+R(9)),n:0};const a=tree(R(d)),b=tree(d-1),[l,r]=R(2)?[a,b]:[b,a];return{s:'('+l.s+' + '+r.s+')',n:Math.max(l.n,1+r.n)}}
+function ntQ(){const t=tree(3);return num('Quantos temporários são necessários? Regra: NT(número) = 0 e NT(e1 + e2) = max(NT(e1), 1 + NT(e2)).',t.s,t.n,'Resolva de dentro para fora. O lado direito ganha +1, porque o resultado da esquerda fica guardado.')}
+const PROG='addiu $sp $sp -8      # x veio do chamador\nsw $s0 8($sp)\nsw $ra 4($sp)\npush 1                # o "1 +"\nlw $a0 [A]($sp)       # carrega x\npush $a0              # valor do case\n--- ramo Int ---\npush 1                # let y\nlw $a0 [B]($sp)       # carrega y\npush $a0\nlw $a0 [C]($sp)       # carrega i\nlw $t0 4($sp)';
+const examOff=()=>{const [l,a,why]=[['A',16,'Topo: o 1 (4), ra (8), s0 (12), x (16).'],['B',4,'y acabou de ser empilhado.'],['C',12,'De cima para baixo: cópia de y (4), y (8), i = valor do case (12).']][R(3)];return num('PROVA, questão 1. Qual número vai na lacuna ['+l+']?',PROG,a,why)};
+const examNT=()=>{const [e,a]=[['x % 2 == 0',1],['x == 1',1],['foo(x + (1/2))',2]][R(3)];return num('PROVA, questão 5. Quantos temporários? (número e variável = 0; chamada = máximo dos argumentos)',e,a,'Operação: max(NT(esquerda), 1 + NT(direita)). Aqui 1/2 foi lido como divisão feita antes da soma.')};
+
+function countQ(){const N=['B','C','D'],t=N[R(3)],P=['root → A','A → '+t];mix(['A','B','C','D'].filter(x=>x!==t)).slice(0,R(3)).forEach(x=>{if(x!=='A')P.push(x+' → '+t)});mix(N.filter(x=>x!==t)).forEach(x=>P.push('A → '+x));
+ return num('Qual é a contagem de referências de '+t+'?',P.join('\n'),P.filter(p=>p.endsWith('→ '+t)).length,'Conte quantas setas CHEGAM no objeto.')}
+function freeQ(){const [a,b,c]=mix(['B','C','D','E','F']),extra=R(2);
+ return mk('Fazemos A.ptr = NULL (a seta A → '+a+' some). Quem é liberado?','root → A\nA → '+a+'\n'+a+' → '+b+'\n'+b+' → '+c+(extra?'\nA → '+b:''),extra?set([a]):set([a,b,c]),[set([a]),set([a,b,c]),set([a,b]),'ninguém'],extra?'A ainda aponta para '+b+', então só '+a+' chega a zero.':'Cai em cascata: cada liberado desconta de quem ele apontava.')}
+function cycleQ(){const [a,b]=mix(['B','C','D','E']),cyc=R(2),ms=R(2);
+ return mk('A seta A → '+a+' some. O que '+(ms?'Mark and Sweep':'a contagem de referências')+' libera?','root → A\nA → '+a+'\n'+a+' → '+b+(cyc?'\n'+b+' → '+a:''),!cyc||ms?set([a,b]):'ninguém',[set([a,b]),'ninguém',set([a]),set(['A',a,b])],cyc?'Há um ciclo: a contagem não zera, mas o Mark and Sweep não alcança os dois e libera.':'Sem ciclo, os dois são liberados.')}
+const examGC=()=>mk('PROVA, questão 4. Depois das três atribuições, quem continua vivo?','root → A\nA → B, A → E\nB → C, C → B\nD → F, F → D\n\nB.ptrParaC = D\nD.ptrParaF = NULL\nA.ptrParaE = NULL','{A, B, D}',['{A, B}','{A, B, C, D}','{A, B, D, F}'],'C, F e E ficam com contagem 0 e viram free. A, B e D ficam com contagem 1.');
+
+const T=[['Registradores',[()=>liveQ(1),()=>liveQ(3),graphQ],[examOrder,examRegs]],['Pilha e temporários',[topQ,offQ,ntQ],[examOff,examNT]],['Coletor de lixo',[countQ,freeQ,cycleQ],[examGC]]];
+const $=id=>document.getElementById(id);let pos=[1,1,1],cur=0,done=false;
+try{const s=JSON.parse(localStorage.getItem('pos'));if(Array.isArray(s)&&s.length===3)pos=s}catch(e){}
+const save=()=>{try{localStorage.setItem('pos',JSON.stringify(pos))}catch(e){}};
+const dots=()=>$('dots').innerHTML=Array.from({length:10},(_,i)=>'<i class="'+(i<pos[cur]-1?'on':'')+'"></i>').join('');
+function show(){[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));dots();$('fb').textContent='';$('opts').innerHTML='';$('next').hidden=true;done=false;
+ const p=pos[cur];if(p>10){$('lvl').textContent='Tema dominado 🎉';$('q').textContent='Vá para outro tema ou zere este.';$('code').hidden=true;return}
+ const g=p===10?T[cur][2][R(T[cur][2].length)]:T[cur][1][Math.ceil(p/3)-1],x=g();
+ $('lvl').textContent=(p===10?'Desafio nível prova':'Nível '+Math.ceil(p/3))+' · questão '+p+' de 10';$('q').textContent=x.q;$('code').textContent=x.c;$('code').hidden=false;
+ mix([x.a,...x.w]).forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{if(done)return;done=true;const ok=o===x.a;b.className=ok?'ok':'no';
+  [...$('opts').children].forEach(k=>{if(k.textContent===x.a)k.className='ok'});const back=p===10?10:p-(p-1)%3;pos[cur]=ok?p+1:back;save();dots();
+  $('fb').textContent=(ok?'Acertou. ':'Errou: a certa é '+x.a+'. Volta para a questão '+back+'. ')+x.y;$('next').hidden=false};$('opts').appendChild(b)})}
+T.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t[0];b.onclick=()=>{cur=i;show()};$('tabs').appendChild(b)});
+$('next').onclick=show;$('reset').onclick=()=>{const p=pos[cur];pos[cur]=p>10?1:p===10?10:p-(p-1)%3;save();show()};show();
+</script>
+</body>
+</html>

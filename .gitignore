@@ -11,3 +11,8 @@ node_modules/
 
 # Livros com copyright (~2 GB, acima do limite de 100 MB do GitHub)
 3º período/Calculo_2/Livros/
+
+# Chaves privadas - nunca versionar
+*.pem
+*.ppk
+7º período/Compiladores/Trabalho 4/PA4.u

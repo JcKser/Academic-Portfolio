@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compiladores P3 para macacos</title>
+<meta name="claude:search" content="Guia interativo de estudo de Compiladores em português: ambiente de execução, geração de código, objetos, semântica, otimizações, registradores e coletor de lixo. Cada tema tem explicação simples e perguntas com correção.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6ee;--card:#fff;--ink:#182418;--leaf:#1f6b45;--banana:#ffd83d;--line:#cbd6c2;--ok:#d6f2d9;--no:#ffdcd5;--code:#e9efe1}
+*,*:before,*:after{box-sizing:inherit}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101712;--card:#182219;--ink:#e8efe4;--leaf:#7fd4a2;--line:#33443a;--ok:#1d4429;--no:#57271f;--code:#0c120e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101712;--card:#182219;--ink:#e8efe4;--leaf:#7fd4a2;--line:#33443a;--ok:#1d4429;--no:#57271f;--code:#0c120e}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.9rem;line-height:1.15;margin:8px 0}
+h2{color:var(--leaf);font-size:1.35rem;margin:20px 0 8px}
+h3{font-size:1.05rem;margin:18px 0 4px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;text-align:left}
+button:focus-visible{outline:3px solid var(--leaf)}
+nav button[aria-pressed=true]{background:var(--banana);color:#182418;border-color:var(--banana)}
+.m{background:var(--banana);color:#182418;border-radius:14px;padding:12px 16px}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.9rem}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+.r{display:inline-block;text-align:center;margin:8px 0;font-family:"Cambria Math",serif;font-style:italic}.r div{padding:2px 8px}.r div+div{border-top:1.5px solid}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.q button{display:block;width:100%;margin-top:6px}
+.q button.ok{background:var(--ok)}.q button.no{background:var(--no)}
+.q p{margin:0 0 4px}
+</style>
+</head>
+<body>
+<main>
+<h1>🐒 Compiladores para macacos</h1>
+<p>Um tema por vez: leia a ideia, veja o como, responda. <b id="score">Acertos: 0</b></p>
+<nav id="nav"></nav>
+
+<section data-t="Ambiente">
+<h2>1. Ambiente de execução</h2>
+<p class="m">Cada função chamada ganha uma <b>caixa</b> com suas coisas. Caixas são empilhadas. Acabou a função, joga fora a caixa de cima.</p>
+<p>Essa caixa é o <b>registro de ativação</b> (AR ou quadro). Ela guarda: resultado, argumentos, <b>ligação de controle</b> (quem me chamou), estado da máquina e endereço de retorno (para onde voltar), variáveis locais e temporários.</p>
+<h3>A memória</h3>
+<pre>endereço baixo
+  CÓDIGO    o programa
+  ESTÁTICO  globais, endereço fixo
+  HEAP  ↓   o que sobrevive à função (new)
+   ...
+  PILHA ↑   as caixas (AR)
+endereço alto</pre>
+<p><b>Árvore de ativação:</b> quem chamou quem durante a execução. Pode mudar conforme a entrada. <b>Tempo de vida</b> é dinâmico (execução); <b>escopo</b> é estático (compilação).</p>
+<p><b>Alinhamento:</b> a palavra tem 4 bytes. "Hello" usa 5, então sobram 3 de enchimento (padding) até o próximo múltiplo de 4.</p>
+</section>
+
+<section data-t="Código">
+<h2>2. Geração de código</h2>
+<p class="m">Uma pilha de pratos e uma <b>mão</b>. A mão é o acumulador ($a0). Para somar: pega o primeiro, guarda no prato, pega o segundo, soma com o de cima.</p>
+<p><b>Regra de ouro:</b> o resultado fica em $a0 e a pilha termina como começou. $sp aponta para a próxima vaga; o topo está em 4($sp).</p>
+<p>cgen(e1 + e2):</p>
+<pre>cgen(e1)
+sw $a0 0($sp)     # guarda e1
+addiu $sp $sp -4
+cgen(e2)
+lw $t1 4($sp)     # t1 = e1
+add $a0 $t1 $a0   # (no menos: sub)
+addiu $sp $sp 4</pre>
+<p><b>Armadilha:</b> não dá para guardar e1 direto em $t1, porque em 3 + (7 + 5) a soma de dentro sobrescreve $t1.</p>
+<h3>Chamar função</h3>
+<div class="w"><table><tr><th>Quem chama</th><th>Quem é chamado</th></tr><tr><td>salva o $fp antigo<br>empilha argumentos do último ao primeiro<br>jal f_entry</td><td>move $fp $sp<br>empilha $ra<br>cgen(corpo)<br>recupera $ra, desempilha z = 4n + 8<br>recupera $fp, jr $ra</td></tr></table></div>
+<p>O argumento número i está em 4·i($fp). Usa $fp porque $sp fica se mexendo.</p>
+</section>
+
+<section data-t="Objetos">
+<h2>3. Objetos e despacho</h2>
+<p class="m">Objeto é uma fila de gavetas. O filho <b>nunca muda a ordem</b> das gavetas do pai, só põe gavetas novas no fim.</p>
+<p>Gavetas: 0 = id da classe, 4 = tamanho (em palavras), 8 = ponteiro da tabela de despacho, 12 em diante = atributos.</p>
+<p>Exemplo: A tem a, d e f(). B herda A, tem b, redefine f e cria g. C herda A, tem c e cria h.</p>
+<div class="w"><table><tr><th>Classe</th><th>Tam.</th><th>12</th><th>16</th><th>20</th><th>Método 0</th><th>Método 4</th></tr><tr><td>A</td><td>5</td><td>a</td><td>d</td><td></td><td>A.f</td><td></td></tr><tr><td>B</td><td>6</td><td>a</td><td>d</td><td>b</td><td>B.f</td><td>g</td></tr><tr><td>C</td><td>6</td><td>a</td><td>d</td><td>c</td><td>A.f</td><td>h</td></tr></table></div>
+<p><b>e.f():</b> calcula e, olha a tabela do objeto, pula para a posição fixa de f, com self = esse objeto. Vale o tipo <b>dinâmico</b> (o que o objeto é de verdade).</p>
+</section>
+
+<section data-t="Semântica">
+<h2>4. Semântica operacional</h2>
+<p class="m">É o manual do que cada comando <b>faz</b>, sem falar de máquina. Em cima da linha: o que precisa acontecer. Embaixo: a conclusão.</p>
+<p>so, E, S ⊢ e : v, S′ lê-se: “sendo self = so, com ambiente E e memória S, a expressão e dá o valor v e deixa a memória S′”.</p>
+<p><b>E</b>: nome → endereço (onde mora). <b>S</b>: endereço → valor (o que tem lá).</p>
+<h3>Atribuição</h3>
+<div class="w"><div class="r"><div>so, E, S ⊢ e : v, S₁ &nbsp; S₂ = S₁[v / E(id)]</div><div>so, E, S ⊢ id ← e : v, S₂</div></div></div>
+<h3>If verdadeiro</h3>
+<div class="w"><div class="r"><div>so, E, S ⊢ e₁ : Bool(true), S₁ &nbsp; so, E, S₁ ⊢ e₂ : v, S₂</div><div>so, E, S ⊢ if e₁ then e₂ else e₃ fi : v, S₂</div></div></div>
+<p><b>Memória encadeia:</b> S → S₁ → S₂. <b>E e self não mudam.</b> Sequência {…}: vale o último valor, mas todos os efeitos ficam. <b>While</b> sempre devolve void. <b>Let</b>: cria endereço novo (newloc) só para o corpo.</p>
+<p><b>new T:</b> cria endereços → põe valores padrão (Int 0, Bool false, String "", resto void) → roda os inicializadores → devolve o objeto. <b>Despacho:</b> avalia argumentos em ordem, depois o alvo, acha f pelo tipo dinâmico, cria endereços para os parâmetros, roda o corpo.</p>
+</section>
+
+<section data-t="Local">
+<h2>5. Código intermediário e otimização local</h2>
+<p class="m">Arrumar um quarto pequeno: um <b>bloco básico</b>, código em linha reta. Só entra pela porta da frente e só sai pela de trás.</p>
+<p>Código de 3 endereços: x := y op z (uma conta por linha, registradores infinitos). <b>CFG</b>: blocos são os nós, pulos são as setas.</p>
+<div class="w"><table><tr><th>Truque</th><th>Antes → depois</th></tr><tr><td>Simplificação algébrica</td><td>x**2 → x*x; b*2 → b&lt;&lt;1</td></tr><tr><td>Dobrar constantes</td><td>2+2 → 4</td></tr><tr><td>Propagar cópia</td><td>c := x; usa c → usa x</td></tr><tr><td>Subexpressão comum</td><td>d := x*x de novo → d := a</td></tr><tr><td>Código morto</td><td>ninguém usa → apaga</td></tr></table></div>
+<pre>a := x**2          a := x * x
+b := 3
+c := x
+d := c*c      →    f := a + a
+e := b*2           g := 6 * f
+f := a+d
+g := e*f</pre>
+<p>Um truque libera o outro: repita até nada mudar. <b>Peephole</b> é a mesma coisa olhando poucas instruções de assembly por vez.</p>
+</section>
+
+<section data-t="Global">
+<h2>6. Otimização global</h2>
+<p class="m">Agora é a casa toda (o CFG). Só troco x por 3 se <b>todos os caminhos</b> chegam com x = 3. Na dúvida, não mexe.</p>
+<h3>Constantes (anda para FRENTE)</h3>
+<p>Três valores: <b># (bottom)</b> “nunca chega aqui”, <b>c</b> constante, <b>* (top)</b> “não é constante”. Ordem: # &lt; c &lt; *.</p>
+<div class="w"><table><tr><th>Chegam</th><th>Fica</th></tr><tr><td>algum *</td><td>*</td></tr><tr><td>3 e 4</td><td>*</td></tr><tr><td>3 e #</td><td>3</td></tr><tr><td># e #</td><td>#</td></tr></table></div>
+<p>Depois do comando: x := 5 dá 5; x := f() dá *; comando que não mexe em x repete a entrada; entrou #, sai #. O # serve para quebrar ciclos. Cada valor só sobe (no máximo 2 vezes), então <b>termina</b>.</p>
+<h3>Vivacidade (anda para TRÁS)</h3>
+<p>x está <b>viva</b> se alguém ainda vai <b>ler</b> x antes de ela ser sobrescrita.</p>
+<p><b>saída</b> = OU das entradas dos sucessores. <b>entrada</b>: se o comando lê x → viva; se só escreve x → morta; senão copia a saída. Começa tudo falso. x := … com x morta depois = código morto.</p>
+</section>
+
+<section data-t="Loops">
+<h2>7. Loops</h2>
+<p class="m">O programa gasta quase todo o tempo dando voltas. Então tira peso de dentro da volta.</p>
+<p><b>d domina n</b>: todo caminho do início até n passa por d. <b>Aresta de retorno</b>: n → d, onde d domina n. Ela revela o loop. D[n] = {n} ∪ (interseção dos D dos predecessores).</p>
+<p><b>Invariante:</b> conta que dá sempre igual sai do loop (pré-cabeçalho). Só é seguro se: domina as saídas onde x está viva, x tem uma única definição no loop e x não está viva na entrada.</p>
+<p><b>Variável de indução:</b> i anda de 1 em 1 e j = 4*i. Em vez de multiplicar, faz j := j + 4 (<b>redução de força</b>).</p>
+<div class="w"><table><tr><th>Nome</th><th>O que faz</th></tr><tr><td>Fusion / Fission</td><td>junta 2 loops / separa 1 em 2</td></tr><tr><td>Unrolling</td><td>copia o corpo, testa menos vezes, código maior</td></tr><tr><td>Interchange</td><td>troca o loop de fora com o de dentro (cache)</td></tr><tr><td>Peeling</td><td>tira as primeiras voltas para fora</td></tr><tr><td>Tiling</td><td>percorre em blocos (cache)</td></tr><tr><td>Parallelization</td><td>várias voltas de uma vez</td></tr></table></div>
+</section>
+
+<section data-t="Registradores">
+<h2>8. Alocação de registradores</h2>
+<p class="m">Poucas cadeiras, muita gente. Quem precisa sentar <b>ao mesmo tempo</b> não divide cadeira.</p>
+<ol><li>Calcule as variáveis vivas em cada ponto (de trás para frente).</li><li>Grafo de interferência: nó = variável; aresta = vivas juntas.</li><li>Colorir com k cores (k = número de registradores).</li><li>Tire um nó com <b>menos de k vizinhos</b> e empilhe. Repita.</li><li>Desempilhe dando uma cor diferente das dos vizinhos.</li></ol>
+<p><b>Travou</b> (todos com k ou mais)? Escolha um candidato a <b>spill</b> e siga (coloração otimista). Se na hora não sobrar cor, ele vai para a memória: <b>load antes de cada leitura, store depois de cada escrita</b>. Refaça vivacidade e grafo.</p>
+<p>Melhor candidato: muitos conflitos, poucos usos, fora de loop interno. Colorir é NP-difícil, por isso usa heurística.</p>
+</section>
+
+<section data-t="Lixo">
+<h2>9. Coletor de lixo</h2>
+<p class="m">Brinquedo que ninguém consegue mais alcançar é lixo. Começa pelas <b>raízes</b> (registradores e pilha) e segue os ponteiros.</p>
+<div class="w"><table><tr><th></th><th>Como</th><th>Bom</th><th>Ruim</th></tr><tr><td>Mark and Sweep</td><td>marca os alcançáveis, varre o heap e libera os sem marca</td><td>não move objetos (serve p/ C)</td><td>fragmenta</td></tr><tr><td>Stop and Copy</td><td>copia os vivos para a outra metade, deixa endereço novo (forwarding)</td><td>alocar é barato; só toca nos vivos</td><td>usa metade da memória; move objetos</td></tr><tr><td>Contagem de referências</td><td>cada objeto conta quantos apontam para ele; 0 = libera</td><td>simples, sem grandes pausas</td><td>não pega ciclos; lento a cada atribuição</td></tr></table></div>
+<p>Stop and Copy usa dois dedos: <b>scan</b> (próximo a examinar) e <b>alloc</b> (próxima vaga). Quando scan alcança alloc, acabou. Mark and Sweep guarda a lista de pendentes nos próprios objetos (inversão de ponteiros). <b>Conservativo</b> (C/C++): o que parece ponteiro é tratado como ponteiro, mas nada é movido.</p>
+</section>
+
+<div id="quiz"></div>
+<p><button id="next">Próximo tema</button></p>
+</main>
+<script>
+// [pergunta, certa, errada, errada, porquê]
+const Q=[
+[["Onde fica um objeto que precisa sobreviver ao fim da função?","No heap","Na pilha","Na área de código","O AR some quando a função termina."],["A ligação de controle aponta para…","o AR de quem chamou","a tabela de despacho","o heap","Serve para voltar à caixa anterior."]],
+[["Em cgen(e1+e2), depois de calcular e1 você…","empilha $a0","move direto para $t1","chama jal","cgen(e2) pode estragar $t1."],["Função com 2 argumentos: quanto é z?","16","8","12","z = 4·2 + 8."]],
+[["Onde fica o ponteiro da tabela de despacho?","Offset 8","Offset 0","Offset 12","0 id, 4 tamanho, 8 tabela."],["x tem tipo estático A, mas é um objeto B. x.f() roda…","o f de B","o f de A","os dois","Vale o tipo dinâmico."]],
+[["O que E guarda?","nome → endereço","endereço → valor","nome → tipo","Valor é com o S."],["Qual o valor de um while?","void","o último do corpo","false","Só importam os efeitos."]],
+[["b := 2+3 virar b := 5 é…","dobrar constantes","propagar cópia","código morto","A conta é feita na compilação."],["Um bloco básico pode ter pulo…","só na última instrução","em qualquer lugar","só na primeira","Uma entrada e uma saída."]],
+[["Um caminho chega com x=3 e outro com x=4. Na junção:","* (não é constante)","# (bottom)","3","Constantes diferentes dão top."],["Antes de y := x + 1, x está…","viva","morta","depende de y","O comando lê x."]],
+[["Aresta de retorno é n → d quando…","d domina n","n domina d","d não alcança n","É o que identifica o loop."],["Trocar i*4 dentro do loop por somas de 4 é…","redução de força","loop fusion","peeling","Soma é mais barata que multiplicação."]],
+[["Duas variáveis podem dividir registrador se…","nunca estão vivas juntas","têm o mesmo tipo","há aresta entre elas","Aresta significa conflito."],["k=3 e um nó tem 2 vizinhos. Você…","remove e empilha","faz spill","desiste","Sempre vai sobrar uma cor."]],
+[["Qual NÃO coleta estruturas circulares?","Contagem de referências","Mark and Sweep","Stop and Copy","No ciclo a contagem nunca chega a 0."],["Por que C não usa Stop and Copy?","Não dá para saber o que é ponteiro","C não tem heap","É lento demais","Sem certeza, não se pode mover."]]];
+const S=[...document.querySelectorAll('section')],nav=document.getElementById('nav'),box=document.getElementById('quiz');
+let cur=0,ok=0;const done={};
+function show(i){cur=i;S.forEach((s,j)=>{s.hidden=j!==i;nav.children[j].setAttribute('aria-pressed',j===i)});[...box.children].forEach((d,j)=>d.hidden=j!==i)}
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.t;b.onclick=()=>show(i);nav.appendChild(b);
+const d=document.createElement('div');
+Q[i].forEach(([p,c,e1,e2,why],n)=>{const q=document.createElement('div');q.className='q';const t=document.createElement('p');t.textContent=p;q.appendChild(t);const fb=document.createElement('p');
+const opts=[c,e1,e2],k=(i+n)%3;[...opts.slice(k),...opts.slice(0,k)].forEach(o=>{const x=document.createElement('button');x.textContent=o;x.onclick=()=>{const key=i+'-'+n;if(!(key in done)){done[key]=1;if(o===c)ok++}x.className=o===c?'ok':'no';fb.textContent=(o===c?'Isso! ':'Ainda não. ')+(o===c?why:'Tente outra.');document.getElementById('score').textContent='Acertos: '+ok+' de 18'};q.appendChild(x)});q.appendChild(fb);d.appendChild(q)});box.appendChild(d)});
+document.getElementById('next').onclick=()=>{show((cur+1)%S.length);scrollTo(0,0)};
+show(0);
+</script>
+</body>
+</html>
